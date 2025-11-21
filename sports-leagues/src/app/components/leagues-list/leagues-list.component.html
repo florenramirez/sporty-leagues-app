@@ -1,0 +1,31 @@
+<div class="filters-container">
+  <div class="filters">
+    <input
+      type="text"
+      placeholder="Buscar ligas..."
+      [(ngModel)]="searchText"
+      (input)="filter()"
+      class="search-input"
+    />
+    <select [(ngModel)]="selectedSport" (change)="filter()" class="sport-select">
+      <option value="">Todos los Deportes</option>
+      <option *ngFor="let sport of sports" [value]="sport">{{ sport }}</option>
+    </select>
+  </div>
+</div>
+
+<div class="grid">
+  <app-league-card
+    *ngFor="let league of filteredLeagues"
+    [league]="league"
+    (clicked)="showBadge(league)"
+  ></app-league-card>
+</div>
+
+<div class="badge-overlay" *ngIf="selectedBadge">
+  <div class="badge">
+    <img *ngIf="selectedBadge !== 'NO BADGE FOUND'" [src]="selectedBadge" alt="Badge de liga" />
+    <p *ngIf="selectedBadge === 'NO BADGE FOUND'">No hay badge disponible</p>
+    <button class="close-btn" (click)="selectedBadge = null">X</button>
+  </div>
+</div>
